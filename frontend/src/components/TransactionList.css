@@ -1,0 +1,115 @@
+.transaction-list {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.transaction-list-header {
+  padding: 1rem;
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-color);
+  flex-shrink: 0;
+}
+
+.transaction-list-header h3 {
+  margin: 0;
+  color: var(--teal-primary);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.transaction-list-items {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.5rem;
+}
+
+.transaction-item {
+  position: relative;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  overflow: hidden;
+}
+
+.transaction-item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    105deg,
+    var(--expense-color) 0%,
+    rgba(239, 68, 68, 0.3) 30%,
+    transparent 60%
+  );
+  z-index: -1;
+  opacity: 0.6;
+}
+
+.transaction-item.income::before {
+  background: linear-gradient(
+    105deg,
+    var(--income-color) 0%,
+    rgba(16, 185, 129, 0.3) 30%,
+    transparent 60%
+  );
+}
+
+.transaction-item:hover {
+  transform: translateX(4px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.transaction-item:active {
+  transform: translateX(2px);
+}
+
+.transaction-row-1 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.25rem;
+}
+
+.transaction-name {
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+
+.transaction-normalized {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--text-primary);
+}
+
+.transaction-row-2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.85rem;
+}
+
+.transaction-frequency {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.transaction-amount {
+  color: var(--text-secondary);
+}
+
+.empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-muted);
+  font-size: 1rem;
+}

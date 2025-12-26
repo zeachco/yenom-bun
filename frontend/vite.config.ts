@@ -1,10 +1,10 @@
 import path from "path";
 import { defineConfig } from "vite";
-import { svelte } from "@sveltejs/vite-plugin-svelte";
+import solid from "vite-plugin-solid";
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [svelte()],
+  plugins: [solid()],
   resolve: {
     alias: {
       "@": path.resolve(import.meta.dir, "./src"),

@@ -1,0 +1,115 @@
+.bottom-bar {
+  height: var(--bottom-bar-height);
+  background-color: var(--bg-secondary);
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1rem;
+  flex-shrink: 0;
+}
+
+.item-count {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+}
+
+.count-highlight {
+  color: var(--teal-primary);
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.count-separator {
+  color: var(--text-muted);
+}
+
+.count-total {
+  color: var(--text-secondary);
+}
+
+.count-label {
+  color: var(--text-muted);
+  margin-left: 0.25rem;
+  font-size: 0.85rem;
+}
+
+.frequency-selector {
+  position: relative;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.frequency-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  color: var(--teal-primary);
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.frequency-button:hover {
+  background-color: var(--bg-primary);
+  border-color: var(--teal-primary);
+}
+
+.chevron-icon {
+  transition: transform 0.2s;
+}
+
+.chevron-open {
+  transform: rotate(180deg);
+}
+
+.frequency-menu {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: 0.5rem;
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  z-index: 100;
+}
+
+.frequency-option {
+  display: block;
+  width: 100%;
+  padding: 0.75rem 1.5rem;
+  text-align: center;
+  color: var(--text-secondary);
+  transition: background-color 0.2s;
+  white-space: nowrap;
+}
+
+.frequency-option:hover {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.frequency-option.active {
+  background-color: var(--teal-dark);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.total-value {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--income-color);
+}
+
+.total-value.negative {
+  color: var(--expense-color);
+}

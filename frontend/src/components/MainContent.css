@@ -1,0 +1,60 @@
+.main-content {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.content-sections {
+  flex: 1;
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.content-section {
+  flex: 0 0 100%;
+  height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  overflow-y: auto;
+}
+
+/* On larger screens, show both sections side by side */
+@media (min-width: 768px) {
+  .content-sections {
+    overflow-x: hidden;
+  }
+
+  .content-section {
+    flex: 0 0 50%;
+  }
+}
+
+/* On even larger screens */
+@media (min-width: 1200px) {
+  .content-section {
+    flex: 0 0 600px;
+  }
+
+  .content-sections {
+    justify-content: center;
+  }
+}
+
+.placeholder-section {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-muted);
+}
+
+.placeholder-section h3 {
+  color: var(--teal-primary);
+  margin-bottom: 1rem;
+}
